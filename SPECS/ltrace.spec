@@ -1,7 +1,7 @@
 Summary: Tracks runtime library calls from dynamically linked executables
 Name: ltrace
 Version: 0.7.91
-Release: 52%{?dist}
+Release: 53%{?dist}
 # In coordination with Juan Céspedes, upstream is now officially on gitlab.
 # We are going to being sending all of our Fedora patches upstream to gitlab.
 URL: https://gitlab.com/cespedes/ltrace
@@ -134,6 +134,8 @@ Patch36: ltrace-0.7.91-ppc64le-scv.patch
 
 Patch37: ltrace-0.7.91-W-use-after-free.patch
 
+Patch38: ltrace-rhel68373.patch
+
 %description
 Ltrace is a debugging program which runs a specified command until the
 command exits.  While the command is executing, ltrace intercepts and
@@ -183,6 +185,7 @@ execution of processes.
 %patch35 -p1
 %patch36 -p1
 %patch37 -p1
+%patch38 -p1
 
 %build
 autoreconf -i
@@ -210,6 +213,9 @@ echo ====================TESTING END=====================
 %{_datadir}/ltrace
 
 %changelog
+* Wed Sep 17 2025 DJ Delorie <dj@redhat.com> - 0.7.91-53
+- Resolves "couldn't find DT_PPC64_GLINK" bug (RHEL-68373)
+
 * Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 0.7.91-52
 - Bump release for October 2024 mass rebuild:
   Resolves: RHEL-64018
